@@ -1,0 +1,13 @@
+.btn.reset-btn {
+    color: var(--bs-body-color);
+    border: 1px solid var(--bs-border-color);
+    background-color: transparent;
+}
+
+.btn.reset-btn:hover,
+.btn.reset-btn:active,
+.btn.reset-btn:focus,
+.btn.reset-btn:focus-visible {
+    color: var(--bs-body-color);
+    border-color: var(--bs-border-color);
+}

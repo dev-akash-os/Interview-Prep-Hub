@@ -12,7 +12,11 @@ export default function Questions() {
     const [topic,setTopic] = useState('');
     const [difficulty,setDifficulty] = useState('');
 
-
+    const resetFilters = () => {
+        setSearch('');
+        setTopic('');
+        setDifficulty('');
+    }
     const filteredQuestions = questions.filter(
         (question) => 
             (question.title.toLowerCase().includes(search.toLowerCase()))
@@ -23,8 +27,6 @@ export default function Questions() {
     );
 
     const topics = [...new Set(questions.map((q)=>q.topic))];
-
-     
 
 
   return (
@@ -41,6 +43,7 @@ export default function Questions() {
      difficulty={difficulty}
      setDifficulty={setDifficulty}
      topics={topics}
+     resetFilters={resetFilters}
     /> 
     </div>
    

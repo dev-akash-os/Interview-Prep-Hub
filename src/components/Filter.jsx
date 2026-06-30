@@ -1,11 +1,12 @@
-
+import './Filter.css'
 export default function Filter(
     {
     topic,
     setTopic,
     difficulty,
     setDifficulty,
-    topics
+    topics,
+    resetFilters,
 }
 ) {
   return (
@@ -28,11 +29,20 @@ export default function Filter(
           value={difficulty}
         onChange={(e)=>setDifficulty(e.target.value)}
          >            
-            <option>All Difficulties</option>
+            <option value=''>All Difficulties</option>
             <option value='Easy'>Easy</option>
             <option value='Medium'>Medium</option>
             <option value='Hard'>Hard</option>
         </select>
+
+        <button
+            className="btn reset-btn"
+            onClick={resetFilters}
+        >
+         <i className="bi bi-arrow-counterclockwise me-2"></i>
+            Reset
+        </button>    
+
         </div>
 
 )

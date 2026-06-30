@@ -1,6 +1,7 @@
 import { NavLink } from "react-router-dom"
 import './Navbar.css'
-
+import { questionContext } from "../context/QuestionContext";
+import { useContext } from "react";
 
 export default function Navbar() {
     const navItems = [
@@ -8,17 +9,19 @@ export default function Navbar() {
   { name: "Questions", path: "/questions" },
   { name: "Bookmarks", path: "/bookmarks" },
   { name: "Analytics", path: "/analytics" }
+
 ];
+const {toggleTheme} = useContext(questionContext);
+
   return (
-    <nav className="navbar navbar-expand-lg bg-white shadow-sm py-3">
-  <div className="container">
+<nav className="navbar navbar-expand-lg bg-body shadow-sm py-3">  <div className="container">
  <NavLink
     to="/"
     end
     className="navbar-brand d-flex align-items-center text-decoration-none"
 >
     <i className="bi bi-book-half fs-3 text-primary me-2"></i>
-    <span className="navbar-brand mb-0 fw-bold fs-4 text-dark">
+    <span className="navbar-brand text-body">
     Interview Prep Hub
 </span>
 </NavLink>
@@ -39,7 +42,8 @@ export default function Navbar() {
   ))}
 </ul>
 <div className="ms-auto">
-  <button className="btn btn-outline-secondary rounded-circle">
+  <button className="btn btn-outline-secondary rounded-circle"
+  onClick={toggleTheme}>
         <i className="bi bi-moon-fill"></i>
     </button>
 </div>    </div>
